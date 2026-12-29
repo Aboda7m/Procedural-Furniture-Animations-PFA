@@ -25,3 +25,7 @@ compile_commands.json
 /tools/simulate/out/
 __pycache__/
 *.clip
+
+# the Skyrim 1.7 build
+/build-1.7/build/
+/build-1.7/.xmake/

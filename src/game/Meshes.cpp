@@ -66,7 +66,11 @@ namespace PFA::Game::Meshes
                 ++a_entry.skinned;
                 return;
             }
+#if PFA_SKYRIM_17
+            auto* shader = rt.shaderProperty.get();   // (the same member; its library has it by itself)
+#else
             auto* shader = rt.properties[RE::BSGeometry::States::kEffect].get();
+#endif
             if (!shader || !netimmerse_cast<RE::BSLightingShaderProperty*>(shader)) {
                 ++a_entry.effect;   // effect planes, water, beams: nothing to put a hand on
                 return;

@@ -50,7 +50,15 @@ extern "C" DLLEXPORT bool SKSEAPI SKSEPlugin_Load(const SKSE::LoadInterface* a_s
     }
 
     SKSE::Init(a_skse);
-    logger::info("{} v{}"sv, Plugin::NAME, Plugin::VERSION.string());
+    const auto game = REL::Module::get().version();
+    logger::info("{} v{}, the build for Skyrim {}, on Skyrim {}"sv, Plugin::NAME, Plugin::VERSION.string(), Plugin::GAME, game.string());
+#if PFA_SKYRIM_17
+    // (its classes are laid out as in 1.7: on an older game nothing of it may run)
+    if (!Plugin::ForThisGame(game)) {
+        logger::critical("This DLL was built for Skyrim 1.7. For Skyrim 1.6.1170 use the one that build.bat makes.");
+        return true;
+    }
+#endif
     SKSE::AllocTrampoline(1 << 8);   // PoseHook: five calls, SoftBody: one, 14 bytes each
 
     g_messaging->RegisterListener("SKSE", SKSEMessageHandler);

@@ -7,6 +7,7 @@ Nothing of others is included in this repository.
 | Part | License |
 |---|---|
 | [CommonLibSSE-NG](https://github.com/alandtse/CommonLibVR) at `539d4ce50969e8d23f4d507a7bc3dd955a4de93f` | MIT, Copyright (c) 2018 Ryan-rsm-McKenzie |
+| [CommonLibSSE-GG](https://github.com/eddoursul/CommonLibSSE-GG) at `5507da62fef3853b15e6285f9a758b17c58f95b7`, only for the Skyrim 1.7 DLL; `build_1.7.ps1` changes two lines of it | MIT, Copyright (c) 2018 Ryan-rsm-McKenzie |
 | [spdlog](https://github.com/gabime/spdlog) 1.15.2 | MIT, Copyright (c) 2016 Gabi Melman |
 | [DirectXMath](https://github.com/microsoft/DirectXMath), [DirectXTK](https://github.com/microsoft/DirectXTK) | MIT, Copyright (c) Microsoft Corporation |
 

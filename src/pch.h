@@ -28,4 +28,9 @@ namespace util
 
 #define RELOCATION_OFFSET(SE, AE) REL::VariantOffset(SE, AE, 0).offset()
 
+// The Skyrim 1.7 build only (build-1.7/xmake.lua): the names its library has otherwise
+#if PFA_SKYRIM_17
+#	include "compat/Skyrim17.h"
+#endif
+
 #include "plugin.h"

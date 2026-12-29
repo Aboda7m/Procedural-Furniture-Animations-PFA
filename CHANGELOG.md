@@ -2,7 +2,12 @@
 
 Versions before 0.1.36 were not published as source.
 
-## 0.1.36 (first public source; not tested in the game)
+## Source update, 29 Dec
+
+- `build_1.7.bat`: a DLL for Skyrim 1.7.99 / 1.7.104 from the same source. The 1.6 build behaves as before; its first log line now also
+  names the game it is for and the game it runs on.
+
+## 0.1.36 (first public source)
 
 - Arms no longer flip or twist round while they hold on or let go: elbows and shoulders move at the speed of a real arm.
 - Scenes no longer drift in and out while hands are on bars, a pole, a table or a wall.

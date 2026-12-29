@@ -13,7 +13,10 @@ For anyone who wants to continue, port or fix this. As of 0.1.36.
 | **0.1.35** | arms that hold, give or fail by force (`core/Drive`, `core/Brain`) | **no** |
 | **0.1.36** | no flipped arms, no drifting (`core/Rig`, `core/Brain`, `core/Drive`, `core/Way`) | **no** |
 
-"No" means: unit tests pass, thousands of simulated runs look right, `src/game` compiles in a type check, and nobody has watched it.
+"No" means: unit tests pass and thousands of simulated runs look right, but when this was written nobody had watched it. Since then the author's own
+build of 0.1.36 has run once, for three scenes: soft parts and the force at a wall do something, and three faults were seen. A back can rise far too
+much on a body on all fours beside a bed; hands can start over and over at a bed's edge; arms can give way for some seconds after a change of
+animation. They are not fixed in this source.
 This public source also differs from the build the author plays with in three places that have not run in the game at all: the names of
 other mods are read from a file (`core/Framework`, `game/SceneSource`, `game/JoinSource`), the key listener is a new one
 (`game/Hotkeys`), and some settings have other names ([framework.md](framework.md), at the end).
@@ -71,7 +74,8 @@ What is still far from that:
 
 ### Only compatibility
 
-- **Other game versions**: 1.5.97, 1.6.640, 1.7 and VR. Two hooks and one Address Library table are in the way; everything else is
+- **Skyrim 1.7**: `build_1.7.bat` builds a DLL for it. It needs people who run it and send logs.
+- **Other game versions**: 1.5.97, 1.6.640 and VR. Two hooks and one Address Library table are in the way; everything else is
   ordinary CommonLib. [porting.md](porting.md) has the list.
 - **Other scene frameworks**: anything that keeps its scene in a quest with reference aliases may only need a filled-in
   [framework file](framework.md). Others need a second implementation of `game/SceneSource.h` (six functions).

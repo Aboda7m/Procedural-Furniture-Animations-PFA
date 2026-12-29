@@ -174,10 +174,10 @@ namespace PFA::Game::PoseHook
         }
         const auto& module  = REL::Module::get();
         const auto  runtime = module.version();
-        if (runtime != REL::Version(1, 6, 1170, 0)) {
-            logger::error("[PoseHook] off: the pose copy's call sites are known for Skyrim 1.6.1170 only (this is {}). Nothing is hooked; "
+        if (!Plugin::ForThisGame(runtime)) {
+            logger::error("[PoseHook] off: the pose copy's call sites are known for Skyrim {} only (this is {}). Nothing is hooked; "
                           "the mod does nothing on this version.",
-                runtime.string());
+                Plugin::GAME, runtime.string());
             return false;
         }
         const auto  copy = REL::ID(kPoseCopyId).address();

@@ -27,6 +27,19 @@ Run `build.bat`. The first run
 `build.bat --no-pause` does not wait for a key at the end. The plugin writes its own INI with a comment for every setting when the game first
 starts with it.
 
+### For Skyrim 1.7
+
+Run `build_1.7.bat`. It needs the same tools, does not need `build.bat` to have run, and leaves its output alone. The first run downloads
+[CommonLibSSE-GG](https://github.com/eddoursul/CommonLibSSE-GG) at commit `5507da62fef3853b15e6285f9a758b17c58f95b7` (MIT) into
+`lib/commonlibsse-gg`, corrects two mistakes in it (a virtual function too many in `TESObjectREFR`, and a pointer mask of 32 bits in
+`hkStringPtr`), and builds. Use the script, not xmake alone: without the corrections the source refuses to compile.
+
+The result is `dist\ProceduralFurnitureAnimations-1.7`. Both DLLs have the same name, because only one of them can be installed. The wrong
+one does nothing in the game and says so in the log.
+
+The sources are the same. What differs is in `src/compat/Skyrim17.h`, `src/plugin.h`, and one line of `src/game/Meshes.cpp`, all behind
+`PFA_SKYRIM_17`. When only the 1.7 build stops at an unknown `RE::` name, that header is the place.
+
 ### Building into a mod folder
 
 `build.bat` never installs into the game or a mod manager. To do that, run it once, set `XSE_TES5_MODS_PATH` to your mods folder
@@ -49,6 +62,7 @@ Keep the `-P .`: without it xmake builds the outermost `xmake.lua` it finds abov
 
 - **CommonLibSSE-NG is pinned on purpose.** This revision is under the MIT license; later ones are GPL-3.0. A new revision can also change
   structure layouts. To download it again, delete `lib\commonlibsse-ng`.
+- **CommonLibSSE-GG** is pinned for the same reasons. To download it again, delete `lib\commonlibsse-gg`.
 - The lock file fixes the package versions, not the compiler.
 
 ## A new version

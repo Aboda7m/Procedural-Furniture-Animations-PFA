@@ -21,7 +21,7 @@ namespace PFA::Game::SoftBody
         using Core::Vec3;
 
         constexpr std::uint64_t  kFrameId = 36564;      // the game's frame function, 1.6 (Address Library)
-        constexpr std::ptrdiff_t kFrameCall = 0x9DC;    // the call in it, on 1.6.1170
+        constexpr std::ptrdiff_t kFrameCalls[] = { 0x9DC, 0x9EE };   // the call in it: on 1.6.1170; from 1.7.99 on
         constexpr float          kReadAgain = 2.0f;     // seconds between two looks whether the body or its clothes were changed
         constexpr int            kEvery = 3;            // each bone's surface is looked for every so many frames
         constexpr float          kCell = 2.5f;          // units: one point of the skin is taken in each cell of this size
@@ -421,10 +421,16 @@ namespace PFA::Game::SoftBody
             logger::info("[Soft] off (bSceneSoft).");
             return;
         }
-        if (REL::Module::get().version() != REL::Version(1, 6, 1170, 0)) {
+        if (!Plugin::ForThisGame(REL::Module::get().version())) {
             return;   // (PoseHook has said so)
         }
-        const auto site = REL::ID(kFrameId).address() + kFrameCall;
+        auto site = REL::ID(kFrameId).address() + kFrameCalls[0];
+        for (const auto at : kFrameCalls) {
+            site = REL::ID(kFrameId).address() + at;
+            if (*reinterpret_cast<const std::uint8_t*>(site) == 0xE8) {
+                break;
+            }
+        }
         if (*reinterpret_cast<const std::uint8_t*>(site) != 0xE8) {
             logger::error("[Soft] off: the call in the game's frame function is not where it should be (+0x{:X}). Soft parts go through walls as before.", site - REL::Module::get().base());
             return;

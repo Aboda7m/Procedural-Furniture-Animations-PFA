@@ -6,7 +6,7 @@ bars or rest on a table, feet step when a body is carried along, a back leans on
 
 Nothing is stored per animation or per object. There are no lists of supported animations and no animation files are changed.
 
-**Status: 0.1.36, experimental.** The last four versions were worked out in simulation and have not run in the game yet.
+**Status: 0.1.36, experimental.** The last four versions were worked out in simulation and have had very little time in the game.
 [docs/HANDOFF.md](docs/HANDOFF.md) says what is tested, what is not, where this is going and what you can work on.
 
 ## What it does
@@ -21,7 +21,8 @@ Nothing is stored per animation or per object. There are no lists of supported a
 
 ## Requirements
 
-- Skyrim SE/AE **1.6.1170**. On any other version the plugin says so in its log and does nothing: [docs/porting.md](docs/porting.md)
+- Skyrim **1.6.1170**, or **1.7.99 / 1.7.104** with a DLL of its own (new, hardly tested). On any other version the plugin says so in
+  its log and does nothing: [docs/porting.md](docs/porting.md)
 - SKSE64 and Address Library for SKSE Plugins
 
 The test keys (F4: drive the player, F5: the nearest NPC, F6: what the rays see) need nothing else. Carrying scenes needs a mod that
@@ -44,11 +45,12 @@ and prints every fault it finds. Seconds instead of a game start: [docs/simulati
 Windows, [xmake](https://xmake.io) 3.0.1 or newer, Visual Studio 2022 (or its Build Tools) with C++:
 
 ```bat
-build.bat
+build.bat          for Skyrim 1.6.1170
+build_1.7.bat      for Skyrim 1.7.99 / 1.7.104
 ```
 
-It downloads the pinned CommonLibSSE-NG once, builds, and puts a folder ready for a mod manager into
-`dist\ProceduralFurnitureAnimations`. Details: [docs/building.md](docs/building.md).
+Each downloads its pinned CommonLib once, builds, and puts a folder ready for a mod manager into `dist`:
+`ProceduralFurnitureAnimations` or `ProceduralFurnitureAnimations-1.7`. Neither needs the other. Details: [docs/building.md](docs/building.md).
 
 ## Documentation
 
