@@ -1,0 +1,27 @@
+# build output
+/build/
+/dist/
+/.xmake/
+/vs*/
+compile_commands.json
+
+# downloaded by build.bat
+/lib/
+
+# editors
+/.vs/
+/.vscode/
+/.idea/
+/.cache/
+
+# never part of the source
+*.zip
+*.7z
+*.dll
+*.pdb
+*.log
+
+# made by tools/simulate
+/tools/simulate/out/
+__pycache__/
+*.clip
